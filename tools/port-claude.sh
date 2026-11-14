@@ -7,7 +7,9 @@
 #   MAP=~/.local/share/homelab-writeup/map-claude.sed
 set -euo pipefail
 
-SRC="${SRC:-$HOME/HomeLab/.claude}"
+# The frozen pre-merge copy. Lab merged into ~/projects/dashboard on 2026-11-15 and its
+# .claude now shares the root with dashboard's own, so porting that would publish both.
+SRC="${SRC:-$HOME/projects/Archive/Lab/.claude}"
 DST="${DST:-$(dirname "$0")/../claude-setup}"
 MAP="${MAP:-$HOME/.local/share/homelab-writeup/map-claude.sed}"
 

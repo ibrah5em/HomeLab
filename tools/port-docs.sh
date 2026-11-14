@@ -10,7 +10,7 @@
 # Each line is a plain sed expression, e.g.  s/<real-value>/<placeholder>/g
 set -euo pipefail
 
-SRC="${SRC:-$HOME/HomeLab/docs}"
+SRC="${SRC:-$HOME/projects/dashboard/lab/docs}"
 DST="${DST:-$(dirname "$0")/../docs}"
 MAP="${MAP:-$HOME/.local/share/homelab-writeup/map-docs.sed}"
 
