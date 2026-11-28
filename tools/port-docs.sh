@@ -32,6 +32,12 @@ EOF
 strip_retire() { awk '/^> ## ⛔ RETIRED/{skip=1} skip && /^---$/{skip=0; next} !skip'; }
 
 port() { # src dst title
+  # Check the source before the redirect, not after: `> "$2"` truncates first, so
+  # a source that has gone missing empties a published runbook on its way out.
+  # x-server-docs.md is exactly that case — it was cut from the private working
+  # tree when the box was stripped, and now only exists in that repo's history
+  # and in its Archive/ zip. Recover it there before re-porting.
+  [ -r "$1" ] || { echo "  MISSING: $1 — recover it before porting" >&2; return 1; }
   { head -1 "$1" | sed "s/.*/# $3/"; echo; banner; tail -n +2 "$1" | strip_retire | sed -f "$MAP"; } > "$2"
   echo "  ported: $(basename "$2")  ($(wc -l < "$2") lines)"
 }
