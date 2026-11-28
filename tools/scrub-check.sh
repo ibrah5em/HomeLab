@@ -14,7 +14,11 @@ set -uo pipefail
 cd "$(dirname "$0")/.." || exit 2
 
 FAIL=0
-SCAN_PATHS=(posts docs scripts claude-setup tools README.md)
+# .claude/ isn't committed, but it's one `git add` away from being published, so it
+# gets scanned like everything else. It's the working-context file for this repo,
+# which means it names paths and describes what gets substituted — the exact kind of
+# file that drifts toward a real value by accident.
+SCAN_PATHS=(posts docs scripts claude-setup tools .claude README.md)
 
 # This file defines every pattern below, and canary-check.sh plants a fake value
 # for each one, so both match nearly everything here by definition. They are exempt
